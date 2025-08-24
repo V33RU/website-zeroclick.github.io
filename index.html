@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CommandInWiFi – Web Installer</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@9.3.1/dist/web/install-button.js?module"></script>
+  <style>
+    body{font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, 'Helvetica Neue', Arial, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; 
+         margin:0; padding:2rem; background:#0b0b0b; color:#eee;}
+    .card{max-width:800px; margin:auto; padding:2rem; background:#121212; border-radius:16px; box-shadow:0 8px 24px rgba(0,0,0,.4)}
+    h1{margin-top:0; font-weight:700; letter-spacing:.2px}
+    .grid{display:grid; grid-template-columns:1fr; gap:1rem}
+    .note{font-size:.95rem; opacity:.9}
+    code{background:#1c1c1c; padding:.15rem .35rem; border-radius:6px}
+    footer{opacity:.7; margin-top:2rem; font-size:.9rem}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>CommandInWiFi – Web Installer</h1>
+    <p>Flash the firmware to an <b>ESP32</b> or <b>ESP8266</b> directly from your browser using Web Serial.</p>
+    <div class="grid">
+      <esp-web-install-button manifest="manifest.json"></esp-web-install-button>
+      <p class="note">
+        Works on Chromium-based browsers (Chrome, Edge, Brave) on desktop and Android. Requires <b>HTTPS</b> (or <code>localhost</code>).
+        Not supported on iOS Safari.
+      </p>
+    </div>
+    <h3>How to use</h3>
+    <ol>
+      <li>Connect your ESP32/ESP8266 via USB.</li>
+      <li>Click the install button above and select the correct port.</li>
+      <li>Pick the build for your chip family and follow the prompts.</li>
+    </ol>
+    <h3>Troubleshooting</h3>
+    <ul>
+      <li>Linux: Add your user to the <code>dialout</code> group or use <code>sudo</code>.</li>
+      <li>Ubuntu 22.04: Remove <code>brltty</code> if it grabs the serial device: <code>sudo apt remove brltty</code>.</li>
+      <li>Close other apps using serial (Arduino IDE, PlatformIO, VSCode Serial Monitor).</li>
+    </ul>
+    <footer>© 2025 IoTSRG • CommandInWiFi Web Installer</footer>
+  </div>
+</body>
+</html>
